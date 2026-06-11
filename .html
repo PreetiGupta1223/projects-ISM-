@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Dhaga — Women's embroidered clothing brand celebrating the timeless beauty of cross-stitch embroidery. Shop handcrafted tops, kurtis, dresses, and custom designs.">
+<title>Dhaga — Every Stitch Tells a Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--ivory:#FAF6F0;
+--cream:#F4EDE1;
+--beige:#E8DDD0;
+--blush:#EDCFC4;
+--rose:#D4948A;
+--dusty:#C4796D;
+--gold:#B8965A;
+--gold-light:#D4B07A;
+--bark:#7A5C44;
+--earth:#3D2B1F;
+--white:#FFFCF8;
+--serif:'Cormorant Garamond',Georgia,serif;
+--sans:'Jost','Helvetica Neue',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--earth);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.2rem 4%;display:flex;align-items:center;justify-content:space-between;transition:background .4s,box-shadow .4s}
+nav.scrolled{background:rgba(250,246,240,.96);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(184,150,90,.2)}
+.nav-logo{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.nav-logo svg{width:44px;height:44px}
+.nav-logo-text{font-family:var(--serif);font-size:1.5rem;font-weight:500;color:var(--earth);letter-spacing:.04em}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--earth);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:400;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--earth);color:var(--ivory);padding:.55rem 1.4rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;font-family:var(--sans);font-weight:400;transition:background .3s}
+.nav-cta:hover{background:var(--bark)}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.nav-hamburger span{display:block;width:24px;height:1.5px;background:var(--earth);transition:all .3s}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--ivory);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--serif);font-size:2rem;color:var(--earth);text-decoration:none;font-weight:400}
+.mobile-menu a:hover{color:var(--gold)}
+.mobile-close{position:absolute;top:1.5rem;right:4%;font-size:2rem;cursor:pointer;color:var(--earth);background:none;border:none;font-family:var(--serif)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:8rem 4% 5rem 6%;position:relative;z-index:2}
+.hero-eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;font-weight:400}
+.hero-title{font-family:var(--serif);font-size:clamp(3.2rem,6vw,5.5rem);line-height:1.05;font-weight:300;color:var(--earth);margin-bottom:1.5rem}
+.hero-title em{font-style:italic;color:var(--dusty)}
+.hero-tagline{font-size:1rem;color:var(--bark);letter-spacing:.04em;margin-bottom:3rem;max-width:38ch;font-weight:300}
+.hero-buttons{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--earth);color:var(--ivory);padding:.8rem 2rem;text-decoration:none;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400;transition:all .3s;display:inline-block}
+.btn-primary:hover{background:var(--bark)}
+.btn-outline{border:1.5px solid var(--earth);color:var(--earth);padding:.8rem 2rem;text-decoration:none;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400;transition:all .3s;display:inline-block}
+.btn-outline:hover{background:var(--earth);color:var(--ivory)}
+.hero-right{position:relative;overflow:hidden}
+.hero-right img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.hero-ornament{position:absolute;top:50%;left:-1px;transform:translateY(-50%);width:80px;height:200px;z-index:3}
+.hero-scroll{position:absolute;bottom:2.5rem;left:6%;display:flex;align-items:center;gap:.8rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bark);opacity:.7}
+.hero-scroll::before{content:'';display:block;width:30px;height:1px;background:var(--bark)}
+
+/* SECTION COMMON */
+section{padding:6rem 6%}
+.section-eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;font-weight:400}
+.section-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3.2rem);font-weight:300;color:var(--earth);line-height:1.15;margin-bottom:1.5rem}
+.section-title em{font-style:italic;color:var(--dusty)}
+.section-body{color:var(--bark);font-weight:300;max-width:65ch;line-height:1.8}
+.divider{width:60px;height:1.5px;background:var(--gold);margin:2rem 0}
+
+/* ABOUT */
+.about{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-image-stack{position:relative;height:520px}
+.about-img-main{position:absolute;top:0;left:0;width:72%;height:80%;object-fit:cover}
+.about-img-accent{position:absolute;bottom:0;right:0;width:52%;height:55%;object-fit:cover;border:6px solid var(--cream)}
+.about-badge{position:absolute;top:50%;left:60%;transform:translate(-50%,-50%);background:var(--earth);color:var(--ivory);width:100px;height:100px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);text-align:center;z-index:2}
+.about-badge span:first-child{font-size:1.6rem;font-weight:500;line-height:1}
+.about-badge span:last-child{font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.about-stats{display:flex;gap:2rem;margin-top:2.5rem}
+.stat{border-left:2px solid var(--gold);padding-left:1rem}
+.stat-number{font-family:var(--serif);font-size:1.8rem;font-weight:400;color:var(--earth)}
+.stat-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bark);margin-top:.2rem}
+
+/* COLLECTIONS */
+.collections{background:var(--ivory)}
+.collections-header{text-align:center;margin-bottom:3.5rem}
+.collections-header .divider{margin:2rem auto}
+.collections-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.collection-card{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:3/4}
+.collection-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.collection-card:hover img{transform:scale(1.05)}
+.collection-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(61,43,31,.75) 0%,transparent 50%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.8rem 1.5rem;transition:background .4s}
+.collection-card:hover .collection-overlay{background:linear-gradient(to top,rgba(61,43,31,.88) 0%,rgba(61,43,31,.1) 60%)}
+.collection-label{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light);margin-bottom:.4rem}
+.collection-name{font-family:var(--serif);font-size:1.4rem;font-weight:400;color:var(--white);line-height:1.2}
+.collection-link{display:inline-block;margin-top:.8rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--white);text-decoration:none;opacity:0;transform:translateY(8px);transition:all .4s}
+.collection-card:hover .collection-link{opacity:1;transform:translateY(0)}
+.collection-link::after{content:' →'}
+
+/* GALLERY */
+.gallery{background:var(--beige);padding:6rem 4%}
+.gallery-header{text-align:center;margin-bottom:3rem}
+.gallery-header .divider{margin:2rem auto}
+.masonry{columns:4;column-gap:1rem}
+@media(max-width:900px){.masonry{columns:2}}
+@media(max-width:500px){.masonry{columns:1}}
+.masonry-item{break-inside:avoid;margin-bottom:1rem;position:relative;overflow:hidden;cursor:pointer}
+.masonry-item img{width:100%;display:block;transition:transform .5s ease}
+.masonry-item:hover img{transform:scale(1.04)}
+.masonry-item::after{content:'';position:absolute;inset:0;background:rgba(61,43,31,0);transition:background .4s}
+.masonry-item:hover::after{background:rgba(61,43,31,.18)}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(30,18,12,.9);z-index:2000;align-items:center;justify-content:center;cursor:pointer}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw;max-height:90vh;object-fit:contain}
+.lightbox-close{position:absolute;top:1.5rem;right:2rem;color:var(--ivory);font-size:2.5rem;cursor:pointer;line-height:1;font-family:var(--serif);font-weight:300}
+
+/* WHY */
+.why{background:var(--earth);color:var(--ivory);padding:6rem 6%}
+.why-header{text-align:center;margin-bottom:4rem}
+.why-header .section-eyebrow{color:var(--gold-light)}
+.why-header .section-title{color:var(--ivory)}
+.why-header .divider{background:var(--gold-light);margin:2rem auto}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2.5rem}
+.why-card{text-align:center;padding:2.5rem 1.5rem;border:1px solid rgba(255,255,255,.1);transition:border-color .3s,transform .3s}
+.why-card:hover{border-color:rgba(184,150,90,.4);transform:translateY(-4px)}
+.why-icon{width:52px;height:52px;margin:0 auto 1.5rem;opacity:.85}
+.why-card h3{font-family:var(--serif);font-size:1.25rem;font-weight:400;margin-bottom:.8rem;color:var(--blush)}
+.why-card p{font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.75;font-weight:300}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--cream);padding:6rem 6%}
+.testimonials-header{text-align:center;margin-bottom:3.5rem}
+.testimonials-header .divider{margin:2rem auto}
+.testimonials-track-wrap{overflow:hidden}
+.testimonials-track{display:flex;gap:1.5rem;transition:transform .5s ease}
+.testimonial-card{background:var(--white);padding:2.5rem;min-width:340px;flex-shrink:0;border-top:3px solid var(--gold);position:relative}
+.quote-mark{font-family:var(--serif);font-size:5rem;line-height:.7;color:var(--blush);margin-bottom:1rem;font-style:italic}
+.testimonial-text{font-family:var(--serif);font-size:1.1rem;font-style:italic;color:var(--bark);line-height:1.7;margin-bottom:1.5rem}
+.testimonial-author{display:flex;align-items:center;gap:.8rem}
+.author-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.author-name{font-size:.88rem;font-weight:500;color:var(--earth);letter-spacing:.04em}
+.author-city{font-size:.75rem;color:var(--bark);margin-top:.1rem}
+.testimonial-stars{color:var(--gold);font-size:.85rem;letter-spacing:.1em;margin-bottom:.3rem}
+.slider-controls{display:flex;justify-content:center;gap:1rem;margin-top:2.5rem}
+.slider-btn{width:40px;height:40px;border:1.5px solid var(--earth);background:none;cursor:pointer;font-size:1rem;color:var(--earth);display:flex;align-items:center;justify-content:center;transition:all .3s}
+.slider-btn:hover{background:var(--earth);color:var(--ivory)}
+.slider-dots{display:flex;align-items:center;gap:8px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--beige);cursor:pointer;transition:all .3s}
+.dot.active{background:var(--earth);width:20px;border-radius:3px}
+
+/* LOOKBOOK */
+.lookbook{background:var(--ivory);padding:6rem 4%}
+.lookbook-header{text-align:center;margin-bottom:3rem}
+.lookbook-header .divider{margin:2rem auto}
+.lookbook-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto;gap:1rem}
+.lookbook-grid .item-tall{grid-row:span 2}
+.lookbook-item{position:relative;overflow:hidden;aspect-ratio:1}
+.lookbook-item.tall{aspect-ratio:auto}
+.lookbook-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.lookbook-item:hover img{transform:scale(1.06)}
+.lookbook-item .overlay{position:absolute;inset:0;background:rgba(61,43,31,0);display:flex;align-items:center;justify-content:center;transition:background .4s}
+.lookbook-item:hover .overlay{background:rgba(61,43,31,.3)}
+.lookbook-item .insta-icon{opacity:0;transition:opacity .4s;color:var(--white);font-size:1.5rem}
+.lookbook-item:hover .insta-icon{opacity:1}
+
+/* CONTACT */
+.contact{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.contact-info .divider{margin:1.5rem 0 2rem}
+.contact-detail{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+.contact-detail-icon{width:36px;height:36px;flex-shrink:0;margin-top:2px}
+.contact-detail h4{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bark);margin-bottom:.25rem;font-weight:400}
+.contact-detail a,.contact-detail p{color:var(--earth);text-decoration:none;font-family:var(--serif);font-size:1rem}
+.contact-detail a:hover{color:var(--gold)}
+.whatsapp-btn{display:inline-flex;align-items:center;gap:.7rem;background:#25D366;color:#fff;padding:.8rem 1.8rem;text-decoration:none;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin-top:1rem;transition:background .3s}
+.whatsapp-btn:hover{background:#1da851}
+.social-links{display:flex;gap:1rem;margin-top:2rem}
+.social-links a{width:40px;height:40px;border:1px solid var(--beige);display:flex;align-items:center;justify-content:center;color:var(--bark);text-decoration:none;transition:all .3s}
+.social-links a:hover{border-color:var(--earth);color:var(--earth)}
+.contact-form{display:flex;flex-direction:column;gap:1.2rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem}
+.form-group label{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bark);font-weight:400}
+.form-group input,.form-group textarea,.form-group select{background:var(--ivory);border:1px solid var(--beige);padding:.75rem 1rem;font-family:var(--sans);font-size:.9rem;color:var(--earth);outline:none;transition:border-color .3s;resize:none;font-weight:300}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--gold)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-success{display:none;text-align:center;padding:2rem;font-family:var(--serif);font-size:1.2rem;color:var(--bark);font-style:italic}
+
+/* FOOTER */
+footer{background:var(--earth);color:rgba(255,255,255,.6);padding:4rem 6% 2rem}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-brand .nav-logo-text{color:var(--ivory)}
+.footer-brand p{font-size:.85rem;line-height:1.8;margin-top:1rem;max-width:28ch;color:rgba(255,255,255,.55)}
+.footer-col h4{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light);margin-bottom:1.2rem;font-weight:400}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:.6rem}
+.footer-col a{color:rgba(255,255,255,.55);text-decoration:none;font-size:.85rem;transition:color .3s}
+.footer-col a:hover{color:var(--ivory)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;font-size:.78rem}
+.footer-bottom p{color:rgba(255,255,255,.4)}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-28px);transition:opacity .7s ease,transform .7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.stagger>*{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+.stagger.visible>*{opacity:1;transform:translateY(0)}
+.stagger.visible>*:nth-child(1){transition-delay:.05s}
+.stagger.visible>*:nth-child(2){transition-delay:.15s}
+.stagger.visible>*:nth-child(3){transition-delay:.25s}
+.stagger.visible>*:nth-child(4){transition-delay:.35s}
+.stagger.visible>*:nth-child(5){transition-delay:.45s}
+.stagger.visible>*:nth-child(6){transition-delay:.55s}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--gold);overflow:hidden;padding:.65rem 0}
+.marquee-inner{display:flex;white-space:nowrap;animation:marquee 28s linear infinite}
+.marquee-inner span{display:inline-flex;align-items:center;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--earth);padding:0 2rem;font-weight:500}
+.marquee-inner span::before{content:'✦';margin-right:2rem;font-size:.6rem}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{padding:9rem 6% 5rem;min-height:100vh}
+  .about{grid-template-columns:1fr;padding:5rem 6%}
+  .about-image-stack{height:360px}
+  .contact{grid-template-columns:1fr;gap:3rem;padding:5rem 6%}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .nav-hamburger{display:flex}
+  section{padding:4.5rem 5%}
+  .gallery,.lookbook{padding:4.5rem 5%}
+  .form-row{grid-template-columns:1fr}
+  .lookbook-grid{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:1rem;text-align:center}
+}
+@media(max-width:480px){
+  .about-image-stack{height:280px}
+  .about-stats{flex-direction:column;gap:1.2rem}
+  .hero-buttons{flex-direction:column}
+  .btn-primary,.btn-outline{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo" aria-label="Dhaga home">
+    <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="22" cy="22" r="20" stroke="#B8965A" stroke-width="1.2"/>
+      <ellipse cx="22" cy="22" rx="10" ry="14" stroke="#B8965A" stroke-width="1"/>
+      <path d="M12 22 Q17 16 22 22 Q27 28 32 22" stroke="#B8965A" stroke-width="1" fill="none"/>
+      <path d="M22 8 L22 36" stroke="#B8965A" stroke-width=".8" stroke-dasharray="2 3"/>
+      <circle cx="22" cy="22" r="2.5" fill="#B8965A"/>
+      <line x1="28" y1="14" x2="36" y2="8" stroke="#B8965A" stroke-width="1.2"/>
+      <circle cx="36" cy="8" r="2.2" stroke="#B8965A" stroke-width="1" fill="none"/>
+      <circle cx="36" cy="8" r=".7" fill="#B8965A"/>
+    </svg>
+    <span class="nav-logo-text">Dhaga</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#collections" class="nav-cta">Shop Now</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+  <a href="#about" onclick="closeMobile()">Our Story</a>
+  <a href="#collections" onclick="closeMobile()">Collections</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#testimonials" onclick="closeMobile()">Reviews</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home" style="padding:0">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Handcrafted in India · Since 2019</p>
+    <h1 class="hero-title">Every <em>Stitch</em><br>Tells a Story.</h1>
+    <p class="hero-tagline">Cross-stitch embroidery clothing for women who wear their art. Handcrafted with love, worn with pride.</p>
+    <div class="hero-buttons">
+      <a href="#collections" class="btn-primary">Shop Collection</a>
+      <a href="#gallery" class="btn-outline">Explore Designs</a>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">Scroll to discover</div>
+  </div>
+  <div class="hero-right">
+    <svg class="hero-ornament" viewBox="0 0 80 200" fill="none" aria-hidden="true">
+      <path d="M40 0 Q0 50 40 100 Q80 150 40 200" stroke="#FAF6F0" stroke-width="1.5" fill="none"/>
+    </svg>
+    <img src="https://images.unsplash.com/photo-1621184455862-c163dfb30e0f?w=900&auto=format&fit=crop&q=80" alt="Woman wearing embroidered dress by Dhaga" loading="eager">
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-inner">
+    <span>Handcrafted Embroidery</span><span>Cross-Stitch Art</span><span>Premium Fabrics</span><span>Custom Designs</span><span>Women's Artisan Fashion</span><span>Made with Love</span><span>Unique Pieces</span><span>Embroidered Luxury</span>
+    <span>Handcrafted Embroidery</span><span>Cross-Stitch Art</span><span>Premium Fabrics</span><span>Custom Designs</span><span>Women's Artisan Fashion</span><span>Made with Love</span><span>Unique Pieces</span><span>Embroidered Luxury</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-image-stack reveal-left">
+    <img class="about-img-main" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&auto=format&fit=crop&q=80" alt="Artisan working on embroidery">
+    <img class="about-img-accent" src="https://images.unsplash.com/photo-1594938298603-c8148c4b4c8a?w=500&auto=format&fit=crop&q=80" alt="Close-up of cross-stitch embroidery">
+    <div class="about-badge">
+      <span>5+</span>
+      <span>Years of Craft</span>
+    </div>
+  </div>
+  <div class="reveal-right">
+    <p class="section-eyebrow">Our Story</p>
+    <h2 class="section-title">Woven from Tradition, <em>Worn with Pride</em></h2>
+    <div class="divider"></div>
+    <p class="section-body" style="margin-bottom:1.2rem">Dhaga was born from a deep love for India's embroidery heritage. What began as one woman's passion for cross-stitch blossomed into a brand that honours the quiet patience of the needle and thread — transforming blank fabric into living art.</p>
+    <p class="section-body">Each Dhaga garment is a dialogue between the past and the present. We take the ancient vocabulary of cross-stitch — its geometric precision, its meditative rhythm — and compose it into clothing that a modern woman is proud to wear every day.</p>
+    <div class="about-stats stagger">
+      <div class="stat">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Pieces Created</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">12+</div>
+        <div class="stat-label">Stitch Patterns</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Handcrafted</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="collections" id="collections">
+  <div class="collections-header reveal">
+    <p class="section-eyebrow">What We Create</p>
+    <h2 class="section-title">The <em>Collections</em></h2>
+    <div class="divider"></div>
+    <p class="section-body" style="margin:0 auto;text-align:center">Each piece in our collection carries the soul of a stitch. Explore our range of embroidered clothing designed for the woman who values artistry.</p>
+  </div>
+  <div class="collections-grid stagger">
+    <div class="collection-card">
+      <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&auto=format&fit=crop&q=80" alt="Embroidered Tops Collection" loading="lazy">
+      <div class="collection-overlay">
+        <span class="collection-label">Collection 01</span>
+        <span class="collection-name">Embroidered Tops</span>
+        <a href="#contact" class="collection-link">Enquire</a>
+      </div>
+    </div>
+    <div class="collection-card">
+      <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=600&auto=format&fit=crop&q=80" alt="Embroidered Skirts Collection" loading="lazy">
+      <div class="collection-overlay">
+        <span class="collection-label">Collection 02</span>
+        <span class="collection-name">Embroidered Skirts</span>
+        <a href="#contact" class="collection-link">Enquire</a>
+      </div>
+    </div>
+    <div class="collection-card">
+      <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&auto=format&fit=crop&q=80" alt="Dresses Collection" loading="lazy">
+      <div class="collection-overlay">
+        <span class="collection-label">Collection 03</span>
+        <span class="collection-name">Dresses</span>
+        <a href="#contact" class="collection-link">Enquire</a>
+      </div>
+    </div>
+    <div class="collection-card">
+      <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&auto=format&fit=crop&q=80" alt="Kurtis Collection" loading="lazy">
+      <div class="collection-overlay">
+        <span class="collection-label">Collection 04</span>
+        <span class="collection-name">Kurtis</span>
+        <a href="#contact" class="collection-link">Enquire</a>
+      </div>
+    </div>
+    <div class="collection-card">
+      <img src="https://images.unsplash.com/photo-1543087903-1ac2ec7aa8c5?w=600&auto=format&fit=crop&q=80" alt="Custom Designs Collection" loading="lazy">
+      <div class="collection-overlay">
+        <span class="collection-label">Collection 05</span>
+        <span class="collection-name">Custom Designs</span>
+        <a href="#contact" class="collection-link">Request Yours</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header reveal">
+    <p class="section-eyebrow">The Craft Up Close</p>
+    <h2 class="section-title">A <em>Gallery</em> of Stitches</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="masonry">
+    <div class="masonry-item" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1591348278863-a8fb3887e2aa?w=600&auto=format&fit=crop&q=80" alt="Embroidered fabric close-up" loading="lazy">
+    </div>
+    <div class="masonry-item" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1605763240000-7e93b172d754?w=600&auto=format&fit=crop&q=80" alt="Woman in embroidered dress" loading="lazy">
+    </div>
+    <div class="masonry-item" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=600&auto=format&fit=crop&q=80" alt="Embroidered kurta detail" loading="lazy">
+    </div>
+    <div class="masonry-item" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1630479720143-7754e3451499?w=600&auto=format&fit=crop&q=80" alt="Thread and needle craft" loading="lazy">
+    </div>
+    <div class="masonry-item" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&auto=format&fit=crop&q=80" alt="Fashion embroidery detail" loading="lazy">
+    </div>
+    <div class="masonry-item" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1590499111741-f27e3f15a01e?w=600&auto=format&fit=crop&q=80" alt="Colourful embroidery pattern" loading="lazy">
+    </div>
+    <div class="masonry-item" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1566206091558-7f218b696731?w=600&auto=format&fit=crop&q=80" alt="Dhaga signature stitch" loading="lazy">
+    </div>
+    <div class="masonry-item" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1594938298603-c8148c4b4c8a?w=600&auto=format&fit=crop&q=80" alt="Cross-stitch art on fabric" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- WHY DHAGA -->
+<section class="why" id="why">
+  <div class="why-header reveal">
+    <p class="section-eyebrow">Why Choose Dhaga</p>
+    <h2 class="section-title" style="color:var(--ivory)">Where Craft Meets <em style="color:var(--blush)">Conscience</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="why-grid stagger">
+    <div class="why-card">
+      <svg class="why-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+        <path d="M26 10 C20 10 12 15 12 26 C12 35 18 42 26 42 C34 42 40 35 40 26 C40 15 32 10 26 10Z" stroke="#D4B07A" stroke-width="1.2" fill="none"/>
+        <path d="M19 22 L24 28 L34 18" stroke="#D4B07A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M26 6 L26 10 M26 42 L26 46 M6 26 L10 26 M42 26 L46 26" stroke="#D4B07A" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+      <h3>Handmade Details</h3>
+      <p>Every piece is stitched by hand with patience and precision. No two garments are ever truly alike.</p>
+    </div>
+    <div class="why-card">
+      <svg class="why-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+        <path d="M14 38 L14 14 L30 8 L38 14 L38 38" stroke="#D4B07A" stroke-width="1.2" fill="none"/>
+        <rect x="20" y="26" width="12" height="12" stroke="#D4B07A" stroke-width="1" fill="none"/>
+        <path d="M22 20 L24 22 L30 16" stroke="#D4B07A" stroke-width="1" fill="none" stroke-linecap="round"/>
+      </svg>
+      <h3>Unique Designs</h3>
+      <p>Our patterns draw from folk motifs, florals, and geometry — a visual language that cannot be found on a high-street rack.</p>
+    </div>
+    <div class="why-card">
+      <svg class="why-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+        <ellipse cx="26" cy="26" rx="16" ry="10" stroke="#D4B07A" stroke-width="1.2" fill="none"/>
+        <ellipse cx="26" cy="26" rx="16" ry="10" stroke="#D4B07A" stroke-width="1" fill="none" transform="rotate(60 26 26)"/>
+        <ellipse cx="26" cy="26" rx="16" ry="10" stroke="#D4B07A" stroke-width="1" fill="none" transform="rotate(120 26 26)"/>
+        <circle cx="26" cy="26" r="3" fill="#D4B07A"/>
+      </svg>
+      <h3>Premium Fabrics</h3>
+      <p>We source breathable cotton, linen, and silk blends that honour both the embroidery and the woman who wears it.</p>
+    </div>
+    <div class="why-card">
+      <svg class="why-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+        <path d="M26 12 C18 12 12 20 12 26 C12 33 18 38 26 40 C34 38 40 33 40 26 C40 20 34 12 26 12Z" stroke="#D4B07A" stroke-width="1.2" fill="none"/>
+        <path d="M20 26 L24 30 L33 21" stroke="#D4B07A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M34 8 L38 12" stroke="#D4B07A" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M38 8 L34 12" stroke="#D4B07A" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <h3>Custom Embroidery</h3>
+      <p>Want your initials, a motif, or a full bespoke design? We will stitch your vision into reality.</p>
+    </div>
+    <div class="why-card">
+      <svg class="why-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+        <path d="M26 14 L28.5 21 L36 21 L30 25.5 L32.5 32.5 L26 28 L19.5 32.5 L22 25.5 L16 21 L23.5 21 Z" stroke="#D4B07A" stroke-width="1.2" fill="none"/>
+        <circle cx="26" cy="26" r="18" stroke="#D4B07A" stroke-width=".8" stroke-dasharray="3 4"/>
+      </svg>
+      <h3>Women's Artisanship</h3>
+      <p>Dhaga is made by women, for women — sustaining a craft tradition and the livelihoods of skilled artisans.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-header reveal">
+    <p class="section-eyebrow">Worn &amp; Loved</p>
+    <h2 class="section-title">What Our <em>Customers</em> Say</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="testimonials-track-wrap">
+    <div class="testimonials-track" id="testimonialsTrack">
+      <div class="testimonial-card">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+        <p class="testimonial-text">The embroidery on my kurti is so intricate, people keep asking where I got it. Dhaga's craftsmanship is unlike anything I've seen in the market. Truly a wearable piece of art.</p>
+        <div class="testimonial-author">
+          <img class="author-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&auto=format&fit=crop&q=80" alt="Priya Sharma">
+          <div>
+            <div class="author-name">Priya Sharma</div>
+            <div class="author-city">Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+        <p class="testimonial-text">I ordered a custom co-ord set for my sister's wedding and the team at Dhaga brought my vision to life beautifully. The stitchwork felt personal and precious. Absolutely recommend.</p>
+        <div class="testimonial-author">
+          <img class="author-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&auto=format&fit=crop&q=80" alt="Ananya Verma">
+          <div>
+            <div class="author-name">Ananya Verma</div>
+            <div class="author-city">Delhi</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+        <p class="testimonial-text">I've been collecting handcrafted fashion for years and Dhaga stands apart. The quality of the fabric, the precision of the embroidery — every detail shows deep care. My favourite brand.</p>
+        <div class="testimonial-author">
+          <img class="author-avatar" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&h=100&auto=format&fit=crop&q=80" alt="Riya Kapoor">
+          <div>
+            <div class="author-name">Riya Kapoor</div>
+            <div class="author-city">Jaipur</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+        <p class="testimonial-text">Wearing Dhaga feels like wrapping yourself in a story. The blush skirt I bought has the most delicate floral cross-stitch border. I wear it with everything. Worth every rupee.</p>
+        <div class="testimonial-author">
+          <img class="author-avatar" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&auto=format&fit=crop&q=80" alt="Sneha Mehta">
+          <div>
+            <div class="author-name">Sneha Mehta</div>
+            <div class="author-city">Bengaluru</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slider-controls" role="group" aria-label="Testimonial controls">
+    <button class="slider-btn" onclick="prevSlide()" aria-label="Previous testimonial">←</button>
+    <div class="slider-dots" id="sliderDots"></div>
+    <button class="slider-btn" onclick="nextSlide()" aria-label="Next testimonial">→</button>
+  </div>
+</section>
+
+<!-- LOOKBOOK -->
+<section class="lookbook" id="lookbook">
+  <div class="lookbook-header reveal">
+    <p class="section-eyebrow">As Seen On</p>
+    <h2 class="section-title">The <em>Lookbook</em></h2>
+    <div class="divider"></div>
+    <p class="section-body" style="margin:0 auto;text-align:center">Real women. Real moments. Real embroidery.</p>
+  </div>
+  <div class="lookbook-grid" style="margin-top:2.5rem">
+    <div class="lookbook-item" style="grid-row:span 2;aspect-ratio:auto;min-height:420px">
+      <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=700&auto=format&fit=crop&q=80" alt="Lookbook fashion photo" loading="lazy">
+      <div class="overlay"><span class="insta-icon" aria-hidden="true">◈</span></div>
+    </div>
+    <div class="lookbook-item">
+      <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&auto=format&fit=crop&q=80" alt="Lookbook fashion photo" loading="lazy">
+      <div class="overlay"><span class="insta-icon" aria-hidden="true">◈</span></div>
+    </div>
+    <div class="lookbook-item">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&auto=format&fit=crop&q=80" alt="Lookbook fashion photo" loading="lazy">
+      <div class="overlay"><span class="insta-icon" aria-hidden="true">◈</span></div>
+    </div>
+    <div class="lookbook-item">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&auto=format&fit=crop&q=80" alt="Lookbook fashion photo" loading="lazy">
+      <div class="overlay"><span class="insta-icon" aria-hidden="true">◈</span></div>
+    </div>
+    <div class="lookbook-item">
+      <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=500&auto=format&fit=crop&q=80" alt="Lookbook fashion photo" loading="lazy">
+      <div class="overlay"><span class="insta-icon" aria-hidden="true">◈</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="reveal-left">
+    <p class="section-eyebrow">Get in Touch</p>
+    <h2 class="section-title">Let's Create <em>Something Beautiful</em></h2>
+    <div class="divider"></div>
+    <p class="section-body" style="margin-bottom:2rem">Whether you want a piece from our existing collection or a fully custom embroidered garment, we'd love to hear from you.</p>
+    <div class="contact-detail">
+      <svg class="contact-detail-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="15" stroke="#B8965A" stroke-width="1.2"/>
+        <path d="M10 14 L18 20 L26 14" stroke="#B8965A" stroke-width="1.2" fill="none"/>
+        <rect x="10" y="13" width="16" height="11" rx="1" stroke="#B8965A" stroke-width="1.2" fill="none"/>
+      </svg>
+      <div>
+        <h4>Email Us</h4>
+        <a href="mailto:hello@dhaga.in">hello@dhaga.in</a>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <svg class="contact-detail-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="15" stroke="#B8965A" stroke-width="1.2"/>
+        <path d="M13 13 C13 11 15 10 17 11 L19 15 C19 16 18 17 17 17 C17 17 19 21 23 22 C23 21 24 20 25 20 L28 22 C29 24 28 26 26 26 C19 26 13 19 13 13Z" stroke="#B8965A" stroke-width="1" fill="none"/>
+      </svg>
+      <div>
+        <h4>WhatsApp</h4>
+        <a href="https://wa.me/919999999999">+91 99999 99999</a>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <svg class="contact-detail-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="15" stroke="#B8965A" stroke-width="1.2"/>
+        <path d="M18 10 C14 10 11 13 11 17 C11 23 18 27 18 27 C18 27 25 23 25 17 C25 13 22 10 18 10Z" stroke="#B8965A" stroke-width="1.2" fill="none"/>
+        <circle cx="18" cy="17" r="3" stroke="#B8965A" stroke-width="1" fill="none"/>
+      </svg>
+      <div>
+        <h4>Location</h4>
+        <p>New Delhi, India</p>
+      </div>
+    </div>
+    <a href="https://wa.me/919999999999" class="whatsapp-btn" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#fff"/><path d="M5.5 6.5 C5.5 5.5 7 5 8 5.5 L9 8 C9 8.5 8.5 9 8 9 C8 9 9 11 11 12 C11 11.5 11.5 11 12 11 L14 12 C14.5 13 14 14.5 12.5 14.5 C7.5 14.5 5 10.5 5.5 6.5Z" fill="#25D366"/></svg>
+      Chat on WhatsApp
+    </a>
+    <div class="social-links" aria-label="Social media links">
+      <a href="#" aria-label="Instagram">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3" stroke="currentColor" stroke-width="1.2"/><circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="1.2"/><circle cx="13" cy="5" r=".8" fill="currentColor"/></svg>
+      </a>
+      <a href="#" aria-label="Facebook">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.2"/><path d="M10 5 H9 C8 5 7.5 5.5 7.5 6.5 V8 H6.5 V10 H7.5 V14 H9.5 V10 H10.5 L11 8 H9.5 V6.5 C9.5 6.2 9.7 6 10 6 H11 V5 Z" fill="currentColor"/></svg>
+      </a>
+      <a href="#" aria-label="Pinterest">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.2"/><path d="M7 13 C7 11 8 10 8 10 C7.5 9 7 8 7 7 C7 5.5 8 5 9 5 C10 5 10.5 5.5 10.5 6.5 C10.5 8 9.5 9 9.5 10.5 C9.5 11.5 10 12 11 12 C13 12 14 9.5 14 8 C14 5.5 11.5 4 9 4 C6.5 4 4.5 6 4.5 8.5 C4.5 10 5 11 6 12 Z" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="reveal-right">
+    <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" name="fname" placeholder="Priya" required>
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" name="lname" placeholder="Sharma">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="priya@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">WhatsApp / Phone</label>
+        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+      </div>
+      <div class="form-group">
+        <label for="interest">I'm interested in</label>
+        <select id="interest" name="interest">
+          <option value="">Select a collection…</option>
+          <option>Embroidered Tops</option>
+          <option>Embroidered Skirts</option>
+          <option>Dresses</option>
+          <option>Kurtis</option>
+          <option>Co-ord Sets</option>
+          <option>Custom Embroidery Design</option>
+          <option>Something Else</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Tell us about the piece you're dreaming of…"></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;text-align:center;cursor:pointer;border:none;font-family:var(--sans)">Send Message</button>
+    </form>
+    <div class="form-success" id="formSuccess" role="alert">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="margin:0 auto 1rem;display:block"><circle cx="20" cy="20" r="18" stroke="#B8965A" stroke-width="1.5"/><path d="M12 20 L17 25 L28 15" stroke="#B8965A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      Thank you. We'll be in touch soon — every message is read with care.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="display:inline-flex">
+        <svg viewBox="0 0 44 44" fill="none" width="36" height="36" aria-hidden="true">
+          <circle cx="22" cy="22" r="20" stroke="#B8965A" stroke-width="1.2"/>
+          <ellipse cx="22" cy="22" rx="10" ry="14" stroke="#B8965A" stroke-width="1"/>
+          <path d="M12 22 Q17 16 22 22 Q27 28 32 22" stroke="#B8965A" stroke-width="1" fill="none"/>
+          <circle cx="22" cy="22" r="2.5" fill="#B8965A"/>
+        </svg>
+        <span class="nav-logo-text" style="font-size:1.3rem">Dhaga</span>
+      </a>
+      <p>Every stitch tells a story. Handcrafted embroidered clothing for women who wear their art.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Collections</h4>
+      <ul>
+        <li><a href="#collections">Embroidered Tops</a></li>
+        <li><a href="#collections">Skirts</a></li>
+        <li><a href="#collections">Dresses</a></li>
+        <li><a href="#collections">Kurtis</a></li>
+        <li><a href="#collections">Custom Designs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <ul>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#why">Why Dhaga</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="https://wa.me/919999999999">WhatsApp</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="mailto:hello@dhaga.in">hello@dhaga.in</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Dhaga. All rights reserved. Made with ♥ in India.</p>
+    <p style="font-style:italic;font-family:Georgia,serif">Every stitch tells a story.</p>
+  </div>
+</footer>
+
+<script>
+// NAV SCROLL
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>60)
+})
+
+// MOBILE MENU
+document.getElementById('hamburger').addEventListener('click',()=>{
+  document.getElementById('mobileMenu').classList.add('open')
+  document.body.style.overflow='hidden'
+})
+document.getElementById('mobileClose').addEventListener('click',closeMobile)
+function closeMobile(){
+  document.getElementById('mobileMenu').classList.remove('open')
+  document.body.style.overflow=''
+}
+
+// SCROLL REVEAL
+const revealEls=document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.stagger')
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}
+  })
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'})
+revealEls.forEach(el=>io.observe(el))
+
+// LIGHTBOX
+function openLightbox(el){
+  const img=el.querySelector('img')
+  const lb=document.getElementById('lightbox')
+  document.getElementById('lightboxImg').src=img.src.replace('w=600','w=1200')
+  document.getElementById('lightboxImg').alt=img.alt
+  lb.classList.add('open')
+  document.body.style.overflow='hidden'
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open')
+  document.body.style.overflow=''
+}
+document.getElementById('lightbox').addEventListener('click',function(e){
+  if(e.target===this)closeLightbox()
+})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()})
+
+// TESTIMONIALS SLIDER
+let slide=0
+const track=document.getElementById('testimonialsTrack')
+const cards=track.querySelectorAll('.testimonial-card')
+const dotsEl=document.getElementById('sliderDots')
+const cardW=()=>cards[0].offsetWidth+24
+cards.forEach((_,i)=>{
+  const d=document.createElement('div')
+  d.className='dot'+(i===0?' active':'')
+  d.addEventListener('click',()=>goSlide(i))
+  dotsEl.appendChild(d)
+})
+function goSlide(n){
+  slide=Math.max(0,Math.min(n,cards.length-1))
+  track.style.transform=`translateX(-${slide*cardW()}px)`
+  dotsEl.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===slide))
+}
+function nextSlide(){goSlide(slide>=cards.length-1?0:slide+1)}
+function prevSlide(){goSlide(slide<=0?cards.length-1:slide-1)}
+let autoplay=setInterval(nextSlide,4500)
+track.closest('.testimonials').addEventListener('mouseenter',()=>clearInterval(autoplay))
+track.closest('.testimonials').addEventListener('mouseleave',()=>{autoplay=setInterval(nextSlide,4500)})
+
+// CONTACT FORM
+function handleSubmit(e){
+  e.preventDefault()
+  document.getElementById('contactForm').style.display='none'
+  document.getElementById('formSuccess').style.display='block'
+}
+</script>
+</body>
+</html>
